@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Wrapped for Odoo",
+  "version": "1.2.0",
+  "description": "Your year in Odoo as a story: hours, deals, chats and meetings, with a soundtrack made from your own data.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.odoo.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.odoo.com/odoo*",
+        "https://www.odoo.com/web*"
+      ],
+      "js": [
+        "src/launcher.js"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "src/launcher.css"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Open my Wrapped for Odoo",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+W"
+      }
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "odoo-wrapped@abdaishere",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

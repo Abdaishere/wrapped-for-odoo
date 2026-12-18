@@ -1,0 +1,70 @@
+#odoo-wrapped-launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+  height: 28px;
+  margin: 0 6px;
+  padding: 0 12px 0 9px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #fff;
+  font: 600 12.5px/1 var(--o-system-fonts, system-ui), sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  background: linear-gradient(100deg, #ff5fa2 0%, #a855f7 50%, #7c5cff 100%);
+  background-size: 200% 100%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 2px 8px rgba(124, 92, 255, .4);
+  transition: transform .15s ease, box-shadow .15s ease, background-position .6s ease;
+}
+
+#odoo-wrapped-launcher:hover {
+  background-position: 100% 0;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 5px 16px rgba(124, 92, 255, .55);
+}
+
+#odoo-wrapped-launcher:active {
+  transform: scale(.96);
+}
+
+#odoo-wrapped-launcher:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#odoo-wrapped-launcher svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+/* A light sweep every few seconds, so it reads as something to try, not part of Odoo. */
+#odoo-wrapped-launcher::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: odoo-wrapped-shine 5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes odoo-wrapped-shine {
+  0%, 75% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #odoo-wrapped-launcher::after { display: none; }
+  #odoo-wrapped-launcher, #odoo-wrapped-launcher:hover { transition: none; transform: none; }
+}
+
+/* Odoo's mobile navbar has no room for a label. */
+@media (max-width: 767.98px) {
+  #odoo-wrapped-launcher { width: 28px; padding: 0; justify-content: center; }
+  #odoo-wrapped-launcher span { display: none; }
+}
