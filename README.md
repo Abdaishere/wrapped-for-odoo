@@ -12,8 +12,8 @@ No API key: it runs inside the Odoo tab you are already logged in to and reads y
 
 ![Share card](store/screenshots/6-card.png)
 
-Firefox: [addons.mozilla.org/firefox/addon/wrapped-for-odoo](https://addons.mozilla.org/firefox/addon/wrapped-for-odoo/) (in review) ·
-Chrome Web Store: unlisted, in review.
+Firefox: [addons.mozilla.org/firefox/addon/wrapped-for-odoo](https://addons.mozilla.org/firefox/addon/wrapped-for-odoo/) ·
+Chrome: [Chrome Web Store](https://chromewebstore.google.com/detail/lmejllnehcbdihkkgodfdichhdefpmdm) (unlisted, in review)
 
 ## Install
 
