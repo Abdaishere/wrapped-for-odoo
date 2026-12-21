@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Wrapped for Odoo",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Your year in Odoo as a story: hours, deals, chats and meetings, with a soundtrack made from your own data.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -60,6 +60,9 @@
           "none"
         ]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "128.0"
     }
   }
 }

@@ -214,6 +214,13 @@
     @keyframes dash { to { stroke-dashoffset: calc(314.16px * (1 - var(--p))); } }
     @keyframes fall { from { top: -12%; transform: rotate(0deg); } to { top: 110%; transform: rotate(var(--r)); } }
     @keyframes slide-x { from { left: 0; } }
+    /* Phones: the story fills the screen; taps on the left or right third replace the side arrows. */
+    @media (max-width: 600px) {
+      .nav, .hint { display: none; }
+      .story { width: 100vw; height: 100dvh; min-width: 0; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+      .bars { top: calc(2.6cqw + env(safe-area-inset-top, 0px)); }
+      .top { top: calc(5.5cqw + env(safe-area-inset-top, 0px)); }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition: none !important; }
     }
