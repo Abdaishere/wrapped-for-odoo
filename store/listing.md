@@ -1,4 +1,4 @@
-# Store listing — Wrapped for Odoo 1.2.0
+# Store listing — Wrapped for Odoo
 
 Copy-paste source for the Chrome Web Store and Firefox Add-ons (AMO) forms.
 Files: `store/screenshots/*.png` (1280×800),
